@@ -1,6 +1,8 @@
 class_name FocusableComponent
 extends Node
 
+signal focusable_was_created(focusable)
+
 @export var focusable_packed_scene: PackedScene
 @export var focusable_parent: Node
 
@@ -32,6 +34,7 @@ func focus(interactor_component: Node, interactable_component: Node) -> void:
 			
 		intended_parent.add_child(_focusable)
 		_focusable.unfocused.connect(_on_focusable_unfocused)
+		focusable_was_created.emit(_focusable)
 		
 	if Interface.node_implements_interface(_focusable, Interface.Focusable):
 		_focusable.focus(interactor_component, interactable_component)

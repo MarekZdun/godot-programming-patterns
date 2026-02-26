@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://ft2djd3bplka"]
+
+[ext_resource type="PackedScene" uid="uid://hleaphpejq0n" path="res://typed_group/work/enemy.tscn" id="1_8xg6r"]
+[ext_resource type="Script" uid="uid://dpjjqoij7j0xn" path="res://typed_group/work/main.gd" id="1_toa8y"]
+[ext_resource type="PackedScene" uid="uid://b6qseioqisy2l" path="res://typed_group/work/enemy_1.tscn" id="3_80i7e"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_toa8y")
+
+[node name="Enemy" parent="." instance=ExtResource("1_8xg6r")]
+unique_name_in_owner = true
+
+[node name="Enemy1" parent="." instance=ExtResource("3_80i7e")]
+unique_name_in_owner = true
+life = 50
+
+[node name="Enemy2" parent="." instance=ExtResource("3_80i7e")]
+unique_name_in_owner = true
+life = 40
