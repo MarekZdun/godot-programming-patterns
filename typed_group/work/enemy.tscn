@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://hleaphpejq0n"]
+[gd_scene format=3 uid="uid://hleaphpejq0n"]
 
 [ext_resource type="Script" uid="uid://cofkine1ylnfu" path="res://typed_group/work/enemy.gd" id="1_7i1sj"]
 
-[node name="Enemy" type="Node2D"]
+[node name="Enemy" type="Node2D" unique_id=1810303590]
 script = ExtResource("1_7i1sj")

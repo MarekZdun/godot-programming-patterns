@@ -1,7 +1,7 @@
 class_name Group extends TypedGroup
 
 var _members: Array = []
-var _member_set: Dictionary = {}
+var _member_set: Dictionary[Node, bool] = {}
 var _expected_type_name: String
 
 signal member_added(member: Variant)
