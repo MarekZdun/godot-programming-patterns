@@ -21,8 +21,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Interface="res://autoloads/interface.gd"
-GroupManager="*res://autoloads/group_manager.gd"
+Interface="*res://autoloads/interface.gd"
+GroupManager="*uid://bm6ngbp78ixa2"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/group_manager/plugin.cfg")
 
 [input]
 

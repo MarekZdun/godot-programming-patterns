@@ -1,6 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://54klikdx5bhm"]
+[gd_scene format=3 uid="uid://54klikdx5bhm"]
 
-[ext_resource type="Script" path="res://ec/work/main.gd" id="1_5jso2"]
+[ext_resource type="Script" uid="uid://dllim7n0snt0k" path="res://ec/work/main.gd" id="1_5jso2"]
 [ext_resource type="PackedScene" uid="uid://brhqlvd0pk67n" path="res://ec/work/actor.tscn" id="2_6idmm"]
 [ext_resource type="PackedScene" path="res://ec/work/health_display.tscn" id="3_f1l7j"]
 [ext_resource type="PackedScene" uid="uid://dixj22lhmev8t" path="res://ec/work/danger_zone.tscn" id="3_x5dcj"]
@@ -11,42 +11,42 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6fejv"]
 size = Vector2(2048, 128)
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=2142952577]
 script = ExtResource("1_5jso2")
 
-[node name="Actor" parent="." instance=ExtResource("2_6idmm")]
+[node name="Actor" parent="." unique_id=42675729 instance=ExtResource("2_6idmm")]
 position = Vector2(702, 348)
 
-[node name="DangerZone" parent="." instance=ExtResource("3_x5dcj")]
+[node name="DangerZone" parent="." unique_id=583965688 instance=ExtResource("3_x5dcj")]
 position = Vector2(1056, 480)
 
-[node name="HealthDisplay" parent="." instance=ExtResource("3_f1l7j")]
+[node name="HealthDisplay" parent="." unique_id=1911284178 instance=ExtResource("3_f1l7j")]
 z_index = 1
 position = Vector2(598, 218)
 
-[node name="Bullet" parent="." instance=ExtResource("5_m1j5f")]
+[node name="Bullet" parent="." unique_id=850306264 instance=ExtResource("5_m1j5f")]
 position = Vector2(-40, 516)
 _speed = 1000.0
 metadata/_edit_group_ = true
 
-[node name="Floor" type="StaticBody2D" parent="."]
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1182100626]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1667316307]
 position = Vector2(640, 640)
 shape = SubResource("RectangleShape2D_6fejv")
 
-[node name="Polygon2D" type="Polygon2D" parent="Floor"]
+[node name="Polygon2D" type="Polygon2D" parent="Floor" unique_id=384509506]
 color = Color(0.478431, 1, 0.384314, 1)
 polygon = PackedVector2Array(-384, 704, -384, 576, 1664, 576, 1664, 704)
 
-[node name="Fountain" parent="." instance=ExtResource("6_xr46o")]
+[node name="Fountain" parent="." unique_id=1506330827 instance=ExtResource("6_xr46o")]
 position = Vector2(512, 576)
 
-[node name="Shop" parent="." instance=ExtResource("7_sunsp")]
+[node name="Shop" parent="." unique_id=139745567 instance=ExtResource("7_sunsp")]
 z_index = -1
 position = Vector2(256, 576)
 
-[node name="HUD" type="Control" parent="."]
+[node name="HUD" type="Control" parent="." unique_id=722102948]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,7 +54,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1867743775]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -62,14 +62,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="HUD/VBoxContainer"]
+[node name="Label" type="Label" parent="HUD/VBoxContainer" unique_id=1518823155]
 layout_mode = 2
 text = "press LEFT/RIGHT arrows to move actor left/right"
 
-[node name="Label2" type="Label" parent="HUD/VBoxContainer"]
+[node name="Label2" type="Label" parent="HUD/VBoxContainer" unique_id=1486306153]
 layout_mode = 2
 text = "press SPACE to make actor jump"
 
-[node name="Label3" type="Label" parent="HUD/VBoxContainer"]
+[node name="Label3" type="Label" parent="HUD/VBoxContainer" unique_id=283527296]
 layout_mode = 2
 text = "press F to fire bullet"

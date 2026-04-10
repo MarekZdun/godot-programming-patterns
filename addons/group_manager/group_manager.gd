@@ -98,7 +98,7 @@ USAGE:
 
 	# Check if group exists
 	if GroupManager.has_group("enemies"):
-	    print("Enemy group exists")
+		print("Enemy group exists")
 
 8. Clean Up Groups:
 	# Remove all members but keep group
