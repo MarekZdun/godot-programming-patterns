@@ -45,7 +45,8 @@ func get_all() -> Array:
 
 
 func call_method(method: String, args: Array = []):
-	for member in _members:
+	for i in range(_members.size() - 1, -1, -1):
+		var member = _members[i]
 		if member.has_method(method):
 			member.callv(method, args)
 		else:

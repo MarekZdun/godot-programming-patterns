@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://b6qseioqisy2l"]
+[gd_scene format=3 uid="uid://b6qseioqisy2l"]
 
 [ext_resource type="PackedScene" uid="uid://hleaphpejq0n" path="res://typed_group/work/enemy.tscn" id="1_sxv06"]
 [ext_resource type="Script" uid="uid://h4jwial25p02" path="res://typed_group/work/enemy_1.gd" id="2_v463x"]
 
-[node name="Enemy1" instance=ExtResource("1_sxv06")]
+[node name="Enemy1" unique_id=77017080 instance=ExtResource("1_sxv06")]
 script = ExtResource("2_v463x")
+
+[node name="GroupRegisterer" parent="." index="0" unique_id=1396785138]
+groups = Array[String](["enemies", "hostiles", "enemies_1"])

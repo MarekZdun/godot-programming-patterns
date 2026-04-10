@@ -114,6 +114,8 @@ USAGE:
 var _groups: Dictionary[String, Group] = {}
 
 signal group_created(group_name: String, type_name: String)
+signal member_registered(node: Node, group_name: String)
+signal member_unregistered(node: Node, group_name: String)
 
 
 func create_group(group_name: String, type_name: String) -> Group:
@@ -138,14 +140,24 @@ func get_group_or_create(group_name: String, type_name: String) -> Group:
 	return group
 
 
+
 func register(node: Node, group_name: String, type_name: String) -> bool:
 	var group = get_group_or_create(group_name, type_name)
-	return group.add(node)
+	var success = group.add(node)
+	if success:
+		if not node.tree_exiting.is_connected(_on_node_tree_exiting):
+			node.tree_exiting.connect(_on_node_tree_exiting.bind(node))
+		
+		member_registered.emit(node, group_name)
+	return success
 
 
 func unregister(node: Node, group_name: String) -> bool:
 	var group = get_group(group_name)
-	return group and group.remove(node)
+	if group and group.remove(node):
+		member_unregistered.emit(node, group_name)
+		return true
+	return false
 
 
 func has_group(group_name: String) -> bool:
@@ -196,3 +208,9 @@ func print_all_groups() -> void:
 	for group_name in _groups.keys():
 		var group = _groups[group_name]
 		print("%s (%s): %d members" % [group_name, group._expected_type_name, group.size()])
+		
+		
+func _on_node_tree_exiting(node: Node) -> void:
+	for group_name in _groups.keys():
+		if group_contains(group_name, node):
+			unregister(node, group_name)

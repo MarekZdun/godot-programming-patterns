@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b7d6h6tdj3bux"]
+
+[ext_resource type="Script" uid="uid://bofjykahub3yc" path="res://addons/group_manager/group_registerer.gd" id="1_lmleg"]
+
+[node name="GroupRegisterer" type="Node" unique_id=1396785138]
+script = ExtResource("1_lmleg")

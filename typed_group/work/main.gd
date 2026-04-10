@@ -5,11 +5,11 @@ extends Node2D
 @onready var enemy_2: Enemy = %Enemy2
 
 func _ready() -> void:
-	#GroupManager.register(enemy, "enemies", enemy.get_my_class_name())
-	#GroupManager.register(enemy, "hostiles", enemy.get_my_class_name())
+	#GroupManager.register(enemy, "enemies", GroupRegisterer.get_best_class_name(enemy))
+	#GroupManager.register(enemy, "hostiles", GroupRegisterer.get_best_class_name(enemy))
 	#
 	#GroupManager.register(enemy_1, "enemies", "Enemy")
-	#GroupManager.register(enemy_1, "enemies_1", enemy_1.get_my_class_name())
+	#GroupManager.register(enemy_1, "enemies_1", GroupRegisterer.get_best_class_name(enemy_1))
 	
 	GroupManager.print_all_groups()
 	print()
