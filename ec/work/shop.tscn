@@ -1,36 +1,36 @@
-[gd_scene load_steps=6 format=3 uid="uid://dldjfaews8m2n"]
+[gd_scene format=3 uid="uid://dldjfaews8m2n"]
 
 [ext_resource type="Script" uid="uid://d4n2yepr5866b" path="res://ec/work/shop.gd" id="1_jcwta"]
-[ext_resource type="PackedScene" uid="uid://csugmkolhohwh" path="res://ec/work/components/interactable_area_2d_component.tscn" id="2_sscfv"]
-[ext_resource type="PackedScene" uid="uid://bhlsy7sq2bq4g" path="res://ec/work/components/focusable_component.tscn" id="3_wih3p"]
+[ext_resource type="PackedScene" uid="uid://csugmkolhohwh" path="res://ec/components/interactable_area_2d_component.tscn" id="2_sscfv"]
+[ext_resource type="PackedScene" uid="uid://bhlsy7sq2bq4g" path="res://ec/components/focusable_component.tscn" id="3_wih3p"]
 [ext_resource type="PackedScene" uid="uid://bc2e320g5a84h" path="res://ec/work/focusable_show_label_in_2d.tscn" id="4_jpvme"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5omwp"]
 size = Vector2(128, 192)
 
-[node name="Shop" type="Node2D"]
+[node name="Shop" type="Node2D" unique_id=1069602963]
 script = ExtResource("1_jcwta")
 
-[node name="Polygon2D" type="Polygon2D" parent="."]
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1673958594]
 color = Color(0.376471, 0.184314, 0.184314, 1)
 polygon = PackedVector2Array(-64, 0, 64, 0, 64, -192, 0, -256, -64, -192)
 
-[node name="FocusableAnchor" type="Marker2D" parent="."]
+[node name="FocusableAnchor" type="Marker2D" parent="." unique_id=1561067695]
 position = Vector2(0, -256)
 
-[node name="Interactable2dComponent" parent="." node_paths=PackedStringArray("agent", "focusable_component") instance=ExtResource("2_sscfv")]
+[node name="Interactable2dComponent" parent="." unique_id=731412971 node_paths=PackedStringArray("agent", "focusable_component") instance=ExtResource("2_sscfv")]
 agent = NodePath("..")
 focusable_component = NodePath("../FocusableComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable2dComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable2dComponent" unique_id=1679534952]
 position = Vector2(0, -96)
 shape = SubResource("RectangleShape2D_5omwp")
 
-[node name="FocusableComponent" parent="." node_paths=PackedStringArray("focusable_parent") instance=ExtResource("3_wih3p")]
+[node name="FocusableComponent" parent="." unique_id=2131305489 node_paths=PackedStringArray("focusable_parent") instance=ExtResource("3_wih3p")]
 focusable_packed_scene = ExtResource("4_jpvme")
 focusable_parent = NodePath("../FocusableAnchor")
 
-[node name="ShopUI" type="Control" parent="."]
+[node name="ShopUI" type="Control" parent="." unique_id=1554274884]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -42,7 +42,7 @@ offset_bottom = -320.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GridContainer" type="GridContainer" parent="ShopUI"]
+[node name="GridContainer" type="GridContainer" parent="ShopUI" unique_id=1042428686]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -59,34 +59,34 @@ theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="Button" type="Button" parent="ShopUI/GridContainer"]
+[node name="Button" type="Button" parent="ShopUI/GridContainer" unique_id=900901669]
 layout_mode = 2
 text = "Item"
 
-[node name="Button2" type="Button" parent="ShopUI/GridContainer"]
+[node name="Button2" type="Button" parent="ShopUI/GridContainer" unique_id=1411686729]
 layout_mode = 2
 text = "Item"
 
-[node name="Button3" type="Button" parent="ShopUI/GridContainer"]
+[node name="Button3" type="Button" parent="ShopUI/GridContainer" unique_id=197807033]
 layout_mode = 2
 text = "Item"
 
-[node name="Button4" type="Button" parent="ShopUI/GridContainer"]
+[node name="Button4" type="Button" parent="ShopUI/GridContainer" unique_id=161308698]
 layout_mode = 2
 text = "Item"
 
-[node name="Button5" type="Button" parent="ShopUI/GridContainer"]
+[node name="Button5" type="Button" parent="ShopUI/GridContainer" unique_id=1439698966]
 layout_mode = 2
 text = "Item"
 
-[node name="Button6" type="Button" parent="ShopUI/GridContainer"]
+[node name="Button6" type="Button" parent="ShopUI/GridContainer" unique_id=734608291]
 layout_mode = 2
 text = "Item"
 
-[node name="Button7" type="Button" parent="ShopUI/GridContainer"]
+[node name="Button7" type="Button" parent="ShopUI/GridContainer" unique_id=1680786164]
 layout_mode = 2
 text = "Item"
 
-[node name="Button8" type="Button" parent="ShopUI/GridContainer"]
+[node name="Button8" type="Button" parent="ShopUI/GridContainer" unique_id=1645258493]
 layout_mode = 2
 text = "Item"

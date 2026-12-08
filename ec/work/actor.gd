@@ -14,7 +14,7 @@ func _ready():
 
 func _physics_process(delta):
 	if controller_component:
-		controller_component.scan_input()
+		controller_component.update_control()
 		
 	if velocity_component:
 		velocity_component.move(self, delta)
@@ -25,7 +25,7 @@ func _on_hit_by_bullet(hit_context: BulletHitContext) -> void:
 		velocity_component.knockback_request(hit_context.attack_update)
 
 	if controller_component and hit_context.attack_update.attack_damage > 0:
-		controller_component.deactivate_for(hit_context.attack_update.stun_time)
+		controller_component.lock_for(&"hit_stun", hit_context.attack_update.stun_time)
 		
 		
 func _on_hit_by_hitbox(hit_context: HitboxHitContext) -> void:
@@ -33,7 +33,7 @@ func _on_hit_by_hitbox(hit_context: HitboxHitContext) -> void:
 		velocity_component.knockback_request(hit_context.attack_update)
 
 	if controller_component and hit_context.attack_update.attack_damage > 0:
-		controller_component.deactivate_for(hit_context.attack_update.stun_time)
+		controller_component.lock_for(&"hit_stun", hit_context.attack_update.stun_time)
 		
 		
 func _on_died(element: StatusReceiverComponent.Element) -> void:

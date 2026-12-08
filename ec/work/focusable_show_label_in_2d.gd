@@ -1,7 +1,5 @@
 extends Control
 
-var implements = Interface.Focusable
-
 signal unfocused
 
 var focus_start_offset: Vector2 = Vector2(0, -250)

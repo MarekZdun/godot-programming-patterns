@@ -1,8 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://hal5t15ylh56"]
+[gd_scene format=3 uid="uid://hal5t15ylh56"]
 
-[ext_resource type="Script" path="res://ec/work/bullet.gd" id="1_ttr3p"]
-[ext_resource type="PackedScene" uid="uid://jqrx5nsqvx7e" path="res://ec/work/components/bullet_component.tscn" id="2_bbkph"]
-[ext_resource type="Script" path="res://ec/work/resources/gun_stats.gd" id="3_7cdd2"]
+[ext_resource type="Script" uid="uid://baob6vgem4vv4" path="res://ec/work/bullet.gd" id="1_ttr3p"]
+[ext_resource type="PackedScene" uid="uid://jqrx5nsqvx7e" path="res://ec/components/bullet_component.tscn" id="2_bbkph"]
+[ext_resource type="Script" uid="uid://bmod87elq37yj" path="res://ec/work/resources/gun_stats.gd" id="3_7cdd2"]
 
 [sub_resource type="Resource" id="Resource_j88in"]
 script = ExtResource("3_7cdd2")

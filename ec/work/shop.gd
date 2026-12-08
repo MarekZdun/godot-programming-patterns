@@ -30,7 +30,7 @@ func lock_interactor_agent_controller(interactor_component: InteractorArea2dComp
 	if not interactor_agent_controller_component:
 		return
 	
-	interactor_agent_controller_component.set_lock_due_to_interaction(true)
+	interactor_agent_controller_component.add_lock(&"shop")
 	
 	
 func unlock_interactor_agent_controller(interactor_component: InteractorArea2dComponent) -> void:
@@ -42,7 +42,7 @@ func unlock_interactor_agent_controller(interactor_component: InteractorArea2dCo
 	if not interactor_agent_controller_component:
 		return
 	
-	interactor_agent_controller_component.set_lock_due_to_interaction(false)
+	interactor_agent_controller_component.remove_lock(&"shop")
 
 
 func _on_interactable_2d_component_interacted(interactor_component: InteractorArea2dComponent):

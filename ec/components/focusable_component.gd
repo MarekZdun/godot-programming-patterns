@@ -23,8 +23,7 @@ func focus(interactor_component: Node, interactable_component: Node) -> void:
 			intended_parent = focusable_parent
 
 		if not intended_parent:
-			if Interface.node_implements_interface(_focusable, Interface.Focusable):
-				intended_parent = _focusable.get_intended_parent()
+			intended_parent = _focusable.get_intended_parent()
 			
 		if not intended_parent:
 			intended_parent = interactable_component.agent.get_node_or_null("FocusableAnchor")
@@ -36,12 +35,11 @@ func focus(interactor_component: Node, interactable_component: Node) -> void:
 		_focusable.unfocused.connect(_on_focusable_unfocused)
 		focusable_was_created.emit(_focusable)
 		
-	if Interface.node_implements_interface(_focusable, Interface.Focusable):
-		_focusable.focus(interactor_component, interactable_component)
+	_focusable.focus(interactor_component, interactable_component)
 	
 	
 func unfocus(interactor_component: Node, interactable_component: Node) -> void:
-	if is_instance_valid(_focusable) and Interface.node_implements_interface(_focusable, Interface.Focusable):
+	if is_instance_valid(_focusable):
 		_focusable.unfocus(interactor_component, interactable_component)
 
 

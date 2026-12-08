@@ -1,13 +1,13 @@
-[gd_scene load_steps=12 format=3 uid="uid://brhqlvd0pk67n"]
+[gd_scene format=3 uid="uid://brhqlvd0pk67n"]
 
-[ext_resource type="Script" path="res://ec/work/actor.gd" id="1_45td5"]
+[ext_resource type="Script" uid="uid://cyq165j0swd7m" path="res://ec/work/actor.gd" id="1_45td5"]
 [ext_resource type="Texture2D" uid="uid://bbvbulqlg2x74" path="res://icon.svg" id="2_mrsyp"]
-[ext_resource type="PackedScene" uid="uid://c4de44dxvoqhj" path="res://ec/work/components/health_component.tscn" id="3_47grc"]
-[ext_resource type="PackedScene" uid="uid://7sb8ih0yemqt" path="res://ec/work/components/hurtbox_component.tscn" id="4_b3hml"]
-[ext_resource type="PackedScene" uid="uid://df6tu4fvrpiif" path="res://ec/work/components/velocity_component.tscn" id="5_femdr"]
-[ext_resource type="PackedScene" uid="uid://cpda1lf4radvt" path="res://ec/work/components/controller_component.tscn" id="6_08vhh"]
-[ext_resource type="PackedScene" uid="uid://ctivcyyqbgbk" path="res://ec/work/components/status_receiver_component.tscn" id="7_yqfov"]
-[ext_resource type="PackedScene" uid="uid://c2xd1fexdyl4u" path="res://ec/work/components/interactor_area_2d_component.tscn" id="8_8g7ce"]
+[ext_resource type="PackedScene" uid="uid://c4de44dxvoqhj" path="res://ec/components/health_component.tscn" id="3_47grc"]
+[ext_resource type="PackedScene" uid="uid://7sb8ih0yemqt" path="res://ec/components/hurtbox_component.tscn" id="4_b3hml"]
+[ext_resource type="PackedScene" uid="uid://df6tu4fvrpiif" path="res://ec/components/velocity_component.tscn" id="5_femdr"]
+[ext_resource type="PackedScene" uid="uid://cpda1lf4radvt" path="res://ec/components/player_controller_component.tscn" id="6_08vhh"]
+[ext_resource type="PackedScene" uid="uid://ctivcyyqbgbk" path="res://ec/components/status_receiver_component.tscn" id="7_yqfov"]
+[ext_resource type="PackedScene" uid="uid://c2xd1fexdyl4u" path="res://ec/components/interactor_area_2d_component.tscn" id="8_8g7ce"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3njmt"]
 size = Vector2(120, 120)
@@ -18,37 +18,40 @@ size = Vector2(120, 120)
 [sub_resource type="CircleShape2D" id="CircleShape2D_dmmei"]
 radius = 90.0
 
-[node name="Actor" type="CharacterBody2D"]
+[node name="Actor" type="CharacterBody2D" unique_id=897747722]
 script = ExtResource("1_45td5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1666377714]
 shape = SubResource("RectangleShape2D_3njmt")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=244660169]
 texture = ExtResource("2_mrsyp")
 
-[node name="HealthComponent" parent="." instance=ExtResource("3_47grc")]
+[node name="HealthComponent" parent="." unique_id=1728670410 instance=ExtResource("3_47grc")]
 max_health = 100.0
 
-[node name="HurtboxComponent" parent="." node_paths=PackedStringArray("_health_component", "_status_receiver_component") instance=ExtResource("4_b3hml")]
+[node name="HurtboxComponent" parent="." unique_id=1489759599 node_paths=PackedStringArray("_health_component", "_status_receiver_component") instance=ExtResource("4_b3hml")]
 _health_component = NodePath("../HealthComponent")
 _status_receiver_component = NodePath("../StatusReceiverComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=450263751]
 shape = SubResource("RectangleShape2D_irexl")
 
-[node name="StatusReceiverComponent" parent="." instance=ExtResource("7_yqfov")]
+[node name="StatusReceiverComponent" parent="." unique_id=1415937054 instance=ExtResource("7_yqfov")]
 knockback_force_mod = 0.5
 stun_time_mod = 0.5
 neutral_resistance = 0.5
 
-[node name="VelocityComponent" parent="." instance=ExtResource("5_femdr")]
+[node name="VelocityComponent" parent="." unique_id=1148840811 instance=ExtResource("5_femdr")]
 
-[node name="ControllerComponent" parent="." node_paths=PackedStringArray("_velocity_component") instance=ExtResource("6_08vhh")]
-_velocity_component = NodePath("../VelocityComponent")
+[node name="ControllerComponent" parent="." unique_id=1958474207 node_paths=PackedStringArray("velocity_component") instance=ExtResource("6_08vhh")]
+velocity_component = NodePath("../VelocityComponent")
+move_left_action = &"ui_left"
+move_right_action = &"ui_right"
+jump_action = &"ui_accept"
 
-[node name="Interactor2dComponent" parent="." node_paths=PackedStringArray("agent") instance=ExtResource("8_8g7ce")]
+[node name="Interactor2dComponent" parent="." unique_id=2126601329 node_paths=PackedStringArray("agent") instance=ExtResource("8_8g7ce")]
 agent = NodePath("..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor2dComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor2dComponent" unique_id=931334434]
 shape = SubResource("CircleShape2D_dmmei")
