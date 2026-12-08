@@ -44,10 +44,14 @@ func unfocus(interactor_component: Node, interactable_component: Node) -> void:
 
 
 func remove_focusable() -> void:
-	if is_instance_valid(_focusable):
-		var focusable_parent := _focusable.get_parent()
-		focusable_parent.remove_child(_focusable)
-		_focusable.queue_free()
+	if not is_instance_valid(_focusable):
+		return
+
+	var current_parent := _focusable.get_parent()
+	if current_parent:
+		current_parent.remove_child(_focusable)
+	_focusable.queue_free()
+	_focusable = null
 
 
 func _on_focusable_unfocused() -> void:

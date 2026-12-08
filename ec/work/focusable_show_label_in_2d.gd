@@ -20,7 +20,7 @@ func _ready():
 	label.position.y = focus_start_offset.y
 	
 	
-func _process(delta):
+func _process(_delta):
 	if follow_interactable and _interactable:
 		global_position = _interactable.global_position
 
