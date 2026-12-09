@@ -3,6 +3,7 @@ extends Area2D
 
 @export var agent: Node2D
 @export var interaction_action: String = "interact"
+@export var guide_interaction_action: GUIDEAction
 
 var selected_interactable_component: InteractableArea2dComponent
 var active_interactable_components: Array[InteractableArea2dComponent]
@@ -11,16 +12,22 @@ var active_interactable_components: Array[InteractableArea2dComponent]
 func _ready():
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
+	if guide_interaction_action:
+		guide_interaction_action.just_triggered.connect(_try_interact)
 
 
 func _input(event: InputEvent):
-	if event.is_action_pressed(interaction_action):
-		if selected_interactable_component:
-			selected_interactable_component.interact(self)
+	if not interaction_action.is_empty() and event.is_action_pressed(interaction_action):
+		_try_interact()
 			
 			
 func is_interactable_component_selected(interactable_component: InteractableArea2dComponent) -> bool:
 	return interactable_component == selected_interactable_component
+
+
+func _try_interact() -> void:
+	if selected_interactable_component:
+		selected_interactable_component.interact(self)
 
 
 func _on_area_entered(area: Area2D):

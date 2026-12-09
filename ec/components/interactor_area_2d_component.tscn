@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://c2xd1fexdyl4u"]
 
 [ext_resource type="Script" uid="uid://c47p1o2uk003r" path="res://ec/components/interactor_area_2d_component.gd" id="1_s07mt"]
+[ext_resource type="Resource" uid="uid://sg6qto25fayn" path="res://input/actions/interact.tres" id="2_rrnhc"]
 
-[node name="Interactor2dComponent" type="Area2D"]
+[node name="Interactor2dComponent" type="Area2D" unique_id=407518520]
 monitorable = false
 script = ExtResource("1_s07mt")
+interaction_action = ""
+guide_interaction_action = ExtResource("2_rrnhc")

@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://x74mnwgr08a7" path="res://addons/guide/triggers/guide_trigger.gd" id="5_h4ke7"]
 [ext_resource type="Script" uid="uid://ckggy40lm0vjc" path="res://addons/guide/modifiers/guide_modifier_negate.gd" id="6_l8ujb"]
 [ext_resource type="Resource" uid="uid://ckx78p4p2htf5" path="res://input/actions/jump.tres" id="8_0w3ks"]
+[ext_resource type="Resource" uid="uid://sg6qto25fayn" path="res://input/actions/interact.tres" id="9_ccyl3"]
 
 [sub_resource type="Resource" id="Resource_ccyl3"]
 script = ExtResource("4_h4ke7")
@@ -48,7 +49,20 @@ script = ExtResource("1_6dxyv")
 action = ExtResource("8_0w3ks")
 input_mappings = Array[ExtResource("3_s0h3e")]([SubResource("Resource_18f4c")])
 
+[sub_resource type="Resource" id="Resource_hexod"]
+script = ExtResource("4_h4ke7")
+key = 69
+
+[sub_resource type="Resource" id="Resource_dia4q"]
+script = ExtResource("3_s0h3e")
+input = SubResource("Resource_hexod")
+
+[sub_resource type="Resource" id="Resource_rvsqr"]
+script = ExtResource("1_6dxyv")
+action = ExtResource("9_ccyl3")
+input_mappings = Array[ExtResource("3_s0h3e")]([SubResource("Resource_dia4q")])
+
 [resource]
 script = ExtResource("2_cevwg")
-mappings = Array[ExtResource("1_6dxyv")]([SubResource("Resource_u5l3t"), SubResource("Resource_y1o7m")])
+mappings = Array[ExtResource("1_6dxyv")]([SubResource("Resource_u5l3t"), SubResource("Resource_y1o7m"), SubResource("Resource_rvsqr")])
 metadata/_custom_type_script = "uid://dsa1dnifd6w32"
