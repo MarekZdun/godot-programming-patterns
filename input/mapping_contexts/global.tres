@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="GUIDEMappingContext" format=3 uid="uid://ke5e1cc1m2dl"]
+
+[ext_resource type="Script" uid="uid://cpplm41b5bt6m" path="res://addons/guide/guide_action_mapping.gd" id="1_6dxyv"]
+[ext_resource type="Script" uid="uid://dsa1dnifd6w32" path="res://addons/guide/guide_mapping_context.gd" id="2_cevwg"]
+[ext_resource type="Resource" uid="uid://xth0ain5ma4a" path="res://input/actions/move.tres" id="2_gej70"]
+[ext_resource type="Script" uid="uid://mtx1unc2aqn7" path="res://addons/guide/guide_input_mapping.gd" id="3_s0h3e"]
+[ext_resource type="Script" uid="uid://cw71o87tvdx3q" path="res://addons/guide/inputs/guide_input_key.gd" id="4_h4ke7"]
+[ext_resource type="Script" uid="uid://bl8rjl4oaldje" path="res://addons/guide/modifiers/guide_modifier.gd" id="4_u5l3t"]
+[ext_resource type="Script" uid="uid://x74mnwgr08a7" path="res://addons/guide/triggers/guide_trigger.gd" id="5_h4ke7"]
+[ext_resource type="Script" uid="uid://ckggy40lm0vjc" path="res://addons/guide/modifiers/guide_modifier_negate.gd" id="6_l8ujb"]
+[ext_resource type="Resource" uid="uid://ckx78p4p2htf5" path="res://input/actions/jump.tres" id="8_0w3ks"]
+
+[sub_resource type="Resource" id="Resource_ccyl3"]
+script = ExtResource("4_h4ke7")
+key = 4194319
+
+[sub_resource type="Resource" id="Resource_rr5um"]
+script = ExtResource("6_l8ujb")
+
+[sub_resource type="Resource" id="Resource_l8ujb"]
+script = ExtResource("3_s0h3e")
+input = SubResource("Resource_ccyl3")
+modifiers = Array[ExtResource("4_u5l3t")]([SubResource("Resource_rr5um")])
+
+[sub_resource type="Resource" id="Resource_bcqck"]
+script = ExtResource("4_h4ke7")
+key = 4194321
+
+[sub_resource type="Resource" id="Resource_0w3ks"]
+script = ExtResource("3_s0h3e")
+input = SubResource("Resource_bcqck")
+
+[sub_resource type="Resource" id="Resource_u5l3t"]
+script = ExtResource("1_6dxyv")
+action = ExtResource("2_gej70")
+input_mappings = Array[ExtResource("3_s0h3e")]([SubResource("Resource_l8ujb"), SubResource("Resource_0w3ks")])
+
+[sub_resource type="Resource" id="Resource_hl0p6"]
+script = ExtResource("4_h4ke7")
+key = 32
+
+[sub_resource type="Resource" id="Resource_18f4c"]
+script = ExtResource("3_s0h3e")
+input = SubResource("Resource_hl0p6")
+
+[sub_resource type="Resource" id="Resource_y1o7m"]
+script = ExtResource("1_6dxyv")
+action = ExtResource("8_0w3ks")
+input_mappings = Array[ExtResource("3_s0h3e")]([SubResource("Resource_18f4c")])
+
+[resource]
+script = ExtResource("2_cevwg")
+mappings = Array[ExtResource("1_6dxyv")]([SubResource("Resource_u5l3t"), SubResource("Resource_y1o7m")])
+metadata/_custom_type_script = "uid://dsa1dnifd6w32"

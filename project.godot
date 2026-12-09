@@ -23,10 +23,11 @@ config/icon="res://icon.svg"
 
 Interface="*res://autoloads/interface.gd"
 GroupManager="*uid://bm6ngbp78ixa2"
+GUIDE="*uid://p2jwrgjcbexr"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/group_manager/plugin.cfg")
+enabled=PackedStringArray("res://addons/group_manager/plugin.cfg", "res://addons/guide/plugin.cfg")
 
 [input]
 

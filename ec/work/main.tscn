@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dllim7n0snt0k" path="res://ec/work/main.gd" id="1_5jso2"]
 [ext_resource type="PackedScene" uid="uid://brhqlvd0pk67n" path="res://ec/work/actor.tscn" id="2_6idmm"]
+[ext_resource type="Resource" uid="uid://ke5e1cc1m2dl" path="res://input/mapping_contexts/global.tres" id="2_crm3d"]
 [ext_resource type="PackedScene" path="res://ec/work/health_display.tscn" id="3_f1l7j"]
 [ext_resource type="PackedScene" uid="uid://dixj22lhmev8t" path="res://ec/work/danger_zone.tscn" id="3_x5dcj"]
 [ext_resource type="PackedScene" uid="uid://hal5t15ylh56" path="res://ec/work/bullet.tscn" id="5_m1j5f"]
@@ -13,6 +14,7 @@ size = Vector2(2048, 128)
 
 [node name="Main" type="Node" unique_id=2142952577]
 script = ExtResource("1_5jso2")
+global_mode = ExtResource("2_crm3d")
 
 [node name="Actor" parent="." unique_id=42675729 instance=ExtResource("2_6idmm")]
 position = Vector2(702, 348)
