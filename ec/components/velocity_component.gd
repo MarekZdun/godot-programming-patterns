@@ -13,6 +13,7 @@ var _knockback_from: Vector2 = Vector2.ZERO
 var _knockback_requested: bool = false
 var _knockback_duration: float = 0.0
 var _knockbacking: bool = false
+var _knockback_gen: int = 0
 
 @onready var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 	
@@ -36,7 +37,13 @@ func move(actor: CharacterBody2D, delta: float) -> void:
 	if _knockback_requested:
 		_knockback_requested = false
 		_knockbacking = true
-		get_tree().create_timer(_knockback_duration, false).timeout.connect(func(): _knockbacking = false)
+		_knockback_gen += 1
+		var gen := _knockback_gen
+		get_tree().create_timer(_knockback_duration, false).timeout.connect(
+			func():
+				if is_instance_valid(self) and gen == _knockback_gen:
+					_knockbacking = false
+		)
 		velocity = _knockback_from.direction_to(actor.global_position) * _knockback_force
 	
 	if not actor.is_on_floor():
