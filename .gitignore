@@ -18,4 +18,5 @@ mono_crash.*.json
 docs/
 examples/
 .roo/
+addons/utility_ai/
 
