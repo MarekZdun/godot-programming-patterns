@@ -2,5 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cedenaecyacoc" path="res://ec/components/velocity_component.gd" id="1_8h64m"]
 
-[node name="VelocityComponent" type="Node"]
+[node name="VelocityComponent" type="Node" unique_id=1001420610]
 script = ExtResource("1_8h64m")
+
+[node name="KnockbackTimer" type="Timer" parent="." unique_id=855029302]
+process_callback = 0
+one_shot = true
