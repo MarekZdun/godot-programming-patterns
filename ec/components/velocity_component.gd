@@ -3,11 +3,9 @@ extends Node
 
 @export var max_speed: float = 300.0
 @export var jump_force: float = -400.0
-#@export var acceleration_coefficient: float = 10
+@export var friction: float = 2000.0  # px/s²
 
 var velocity: Vector2 = Vector2.ZERO
-#var speed_multiplier: float = 1.0
-#var acceleration_coefficient_multiplier: float = 1.0
 var _direction_horizontal: float
 var _jump_requested: bool = false
 var _knockback_force: float = 0.0
@@ -17,10 +15,6 @@ var _knockback_duration: float = 0.0
 var _knockbacking: bool = false
 
 @onready var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-
-
-#func accelerate_to_velocity(p_velocity: Vector2) -> void:
-#	pass
 	
 	
 func accelerate_in_horizontal_direction(p_direction_horizontal: float) -> void:
@@ -36,10 +30,6 @@ func knockback_request(attack_update: AttackUpdate) -> void:
 	_knockback_force = attack_update.knockback_force
 	_knockback_duration = attack_update.stun_time
 	_knockback_requested = true
-	
-	
-#func get_calculated_max_speed() -> float:
-#	return _max_speed * ()
 
 
 func move(actor: CharacterBody2D, delta: float) -> void:
@@ -61,8 +51,8 @@ func move(actor: CharacterBody2D, delta: float) -> void:
 	if _direction_horizontal:
 		velocity.x = _direction_horizontal * max_speed
 		
-	if _direction_horizontal == 0.0 and not _knockbacking:
-		velocity.x = move_toward(velocity.x, 0, max_speed)
+	if is_zero_approx(_direction_horizontal) and not _knockbacking:
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 	
 	actor.velocity = velocity
 	actor.move_and_slide()
