@@ -4,8 +4,8 @@ extends Area2D
 signal hit_by_hitbox(hit_context)
 signal hit_by_bullet(hit_context)
 
-@export var _health_component: HealthComponent
-@export var _status_receiver_component: StatusReceiverComponent
+@export var health_component: HealthComponent
+@export var status_receiver_component: StatusReceiverComponent
 
 
 func _ready():
@@ -13,11 +13,11 @@ func _ready():
 	
 	
 func deal_damage(attack_update: AttackUpdate) -> void:
-	if _status_receiver_component:
-		_status_receiver_component.apply_attack_transformation(attack_update)
+	if status_receiver_component:
+		status_receiver_component.apply_attack_transformation(attack_update)
 	
-	if _health_component:
-		_health_component.damage(attack_update)
+	if health_component:
+		health_component.damage(attack_update)
 		
 		
 func handle_bullet_collision(bullet_component: BulletComponent) -> void:

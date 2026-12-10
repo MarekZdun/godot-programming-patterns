@@ -1,9 +1,9 @@
 class_name VelocityComponent
 extends Node
 
-@export var _max_speed: float = 300.0
-@export var _jump_force: float = -400.0
-#@export var _acceleration_coefficient: float = 10
+@export var max_speed: float = 300.0
+@export var jump_force: float = -400.0
+#@export var acceleration_coefficient: float = 10
 
 var velocity: Vector2 = Vector2.ZERO
 #var speed_multiplier: float = 1.0
@@ -56,13 +56,13 @@ func move(actor: CharacterBody2D, delta: float) -> void:
 		
 	if _jump_requested and actor.is_on_floor():
 		_jump_requested = false
-		velocity.y = _jump_force
+		velocity.y = jump_force
 		
 	if _direction_horizontal:
-		velocity.x = _direction_horizontal * _max_speed
+		velocity.x = _direction_horizontal * max_speed
 		
 	if _direction_horizontal == 0.0 and not _knockbacking:
-		velocity.x = move_toward(velocity.x, 0, _max_speed)
+		velocity.x = move_toward(velocity.x, 0, max_speed)
 	
 	actor.velocity = velocity
 	actor.move_and_slide()
