@@ -13,9 +13,6 @@ func _ready():
 
 
 func _physics_process(delta):
-	if controller_component:
-		controller_component.update_control()
-		
 	if velocity_component:
 		velocity_component.move(self, delta)
 		

@@ -13,19 +13,28 @@ var is_locked: bool:
 
 
 func _ready() -> void:
-	set_physics_process(false)
+	pass
 
 
 func _physics_process(delta: float) -> void:
-	var was_locked := is_locked
+	_tick_timed_locks(delta)
+	update_control()
 
-	for reason: StringName in _timed_locks.keys():
+
+func _tick_timed_locks(delta: float) -> void:
+	if _timed_locks.is_empty():
+		return
+
+	var was_locked := is_locked
+	var expired_reasons: Array[StringName] = []
+
+	for reason: StringName in _timed_locks:
 		_timed_locks[reason] -= delta
 		if _timed_locks[reason] <= 0.0:
-			_timed_locks.erase(reason)
+			expired_reasons.append(reason)
 
-	if _timed_locks.is_empty():
-		set_physics_process(false)
+	for reason in expired_reasons:
+		_timed_locks.erase(reason)
 
 	_emit_if_changed(was_locked)
 
@@ -40,8 +49,6 @@ func remove_lock(reason: StringName) -> void:
 	var was_locked := is_locked
 	_locks.erase(reason)
 	_timed_locks.erase(reason)
-	if _timed_locks.is_empty():
-		set_physics_process(false)
 	_emit_if_changed(was_locked)
 
 
@@ -50,7 +57,6 @@ func lock_for(reason: StringName, time: float) -> void:
 		return
 	var was_locked := is_locked
 	_timed_locks[reason] = maxf(_timed_locks.get(reason, 0.0), time)
-	set_physics_process(true)
 	_emit_if_changed(was_locked)
 
 
@@ -58,7 +64,6 @@ func clear_all_locks() -> void:
 	var was_locked := is_locked
 	_locks.clear()
 	_timed_locks.clear()
-	set_physics_process(false)
 	_emit_if_changed(was_locked)
 
 
