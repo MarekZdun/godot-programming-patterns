@@ -52,7 +52,7 @@ func is_damaged() -> bool:
 
 
 func has_health_remaining() -> bool:
-	return !is_equal_approx(current_health, 0.0)
+	return current_health > 0.0
 	
 	
 func current_health_percent() -> float:
