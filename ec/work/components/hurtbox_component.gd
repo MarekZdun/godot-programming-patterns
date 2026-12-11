@@ -21,7 +21,7 @@ func deal_damage(attack_update: AttackUpdate) -> void:
 		
 		
 func handle_bullet_collision(bullet_component: BulletComponent) -> void:
-	var attack_update := bullet_component.get_attack() as AttackUpdate
+	var attack_update := bullet_component.get_attack()
 	deal_damage(attack_update)
 	# to do; create impact scene or send signal to manager to create impact scene
 	var hit_context := BulletHitContext.new()
@@ -33,7 +33,7 @@ func handle_bullet_collision(bullet_component: BulletComponent) -> void:
 func _on_area_entered(other_area: Area2D) -> void:
 	var hitbox_component := other_area as HitboxComponent
 	if hitbox_component:
-		var attack_update := hitbox_component.get_attack() as AttackUpdate
+		var attack_update := hitbox_component.get_attack()
 		deal_damage(attack_update)
 		# to do; create impact scene or send signal to manager to create impact scene
 		var hit_context := HitboxHitContext.new()
