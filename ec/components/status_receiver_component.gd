@@ -32,7 +32,6 @@ func apply_attack_transformation(attack_update: AttackUpdate) -> void:
 			pass
 	
 	attack_update.attack_damage *= attack_damage_mod
-	attack_update.attack_position
 	attack_update.knockback_force *= knockback_force_mod
 	attack_update.stun_time *= stun_time_mod
 	
