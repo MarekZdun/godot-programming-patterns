@@ -23,18 +23,18 @@ func focus(interactor_component: Node, interactable_component: Node) -> void:
 		var missing := Contract.missing(_focusable, FOCUSABLE_METHODS, FOCUSABLE_SIGNALS)
 		assert(missing.is_empty(), "Focusable scene root is missing: %s" % ", ".join(missing))
 		
-		var intended_parent: Node
-		if focusable_parent:
-			intended_parent = focusable_parent
+		var intended_parent: Node = focusable_parent
 
-		if not intended_parent:
+		if not is_instance_valid(intended_parent):
 			intended_parent = _focusable.get_intended_parent()
 			
-		if not intended_parent:
+		if not is_instance_valid(intended_parent) and is_instance_valid(interactable_component.agent):
 			intended_parent = interactable_component.agent.get_node_or_null("FocusableAnchor")
 		
-		if not intended_parent:
-				intended_parent = interactable_component.agent
+		if not is_instance_valid(intended_parent) and is_instance_valid(interactable_component.agent):
+			intended_parent = interactable_component.agent
+			
+		assert(is_instance_valid(intended_parent), "FocusableComponent: Could not resolve a valid intended parent.")
 			
 		intended_parent.add_child(_focusable)
 		_focusable.unfocused.connect(_on_focusable_unfocused)
