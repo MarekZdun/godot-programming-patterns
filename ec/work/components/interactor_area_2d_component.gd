@@ -50,14 +50,32 @@ func _select(component: InteractableArea2dComponent) -> void:
 		_selected_interactable_component.register_interaction(self)
 
 
+func _find_nearest_interactable() -> InteractableArea2dComponent:
+	var nearest: InteractableArea2dComponent = null
+	var min_dist_sq := INF
+	
+	for comp in _active_interactable_components:
+		if not is_instance_valid(comp):
+			continue
+			
+		var dist_sq := global_position.distance_squared_to(comp.global_position)
+		if dist_sq < min_dist_sq:
+			min_dist_sq = dist_sq
+			nearest = comp
+			
+	return nearest
+
+
 func _on_area_entered(area: Area2D) -> void:
 	var interactable := area as InteractableArea2dComponent
 	if interactable == null:
 		return
 
-	_active_interactable_components.push_back(interactable)
+	if not _active_interactable_components.has(interactable):
+		_active_interactable_components.push_back(interactable)
+		
 	if _selected_interactable_component == null:
-		_select(_active_interactable_components.front())
+		_select(_find_nearest_interactable())
 
 
 func _on_area_exited(area: Area2D) -> void:
@@ -67,4 +85,4 @@ func _on_area_exited(area: Area2D) -> void:
 
 	_active_interactable_components.erase(interactable)
 	if interactable == _selected_interactable_component:
-		_select(null if _active_interactable_components.is_empty() else _active_interactable_components.front())
+		_select(_find_nearest_interactable())
