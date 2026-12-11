@@ -3,14 +3,14 @@ extends Node2D
 
 enum Element {NEUTRAL, WATER, EARTH, FIRE, WIND}
 
-@export_range(0, 1) var attack_damage_mod: float = 1.0
-@export_range(0, 1) var knockback_force_mod: float = 1.0
-@export_range(0, 1) var stun_time_mod: float = 1.0
-@export_range(0, 1) var neutral_resistance: float = 0.0
-@export_range(0, 1) var water_resistance: float = 0.0
-@export_range(0, 1) var earth_resistance: float = 0.0
-@export_range(0, 1) var fire_resistance: float = 0.0
-@export_range(0, 1) var wind_resistance: float = 0.0
+@export_range(0.0, 5.0) var attack_damage_mod: float = 1.0
+@export_range(0.0, 5.0) var knockback_force_mod: float = 1.0
+@export_range(0.0, 5.0) var stun_time_mod: float = 1.0
+@export_range(0.0, 1.0) var neutral_resistance: float = 0.0
+@export_range(0.0, 1.0) var water_resistance: float = 0.0
+@export_range(0.0, 1.0) var earth_resistance: float = 0.0
+@export_range(0.0, 1.0) var fire_resistance: float = 0.0
+@export_range(0.0, 1.0) var wind_resistance: float = 0.0
 
 
 func apply_attack_transformation(attack_update: AttackUpdate) -> void:
@@ -34,4 +34,3 @@ func apply_attack_transformation(attack_update: AttackUpdate) -> void:
 	attack_update.attack_damage *= attack_damage_mod
 	attack_update.knockback_force *= knockback_force_mod
 	attack_update.stun_time *= stun_time_mod
-	
