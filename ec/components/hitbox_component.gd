@@ -12,6 +12,6 @@ func get_attack() -> AttackUpdate:
 	attack.attack_element = attack_element
 	attack.attack_damage = attack_damage
 	attack.knockback_force = knockback_force
-	attack.attack_position = (owner as Node2D).global_position
+	attack.attack_position = global_position
 	attack.stun_time = stun_time
 	return attack
