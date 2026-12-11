@@ -52,9 +52,13 @@ func remove_focusable() -> void:
 	if not is_instance_valid(_focusable):
 		return
 
+	if _focusable.unfocused.is_connected(_on_focusable_unfocused):
+		_focusable.unfocused.disconnect(_on_focusable_unfocused)
+
 	var current_parent := _focusable.get_parent()
 	if current_parent:
 		current_parent.remove_child(_focusable)
+		
 	_focusable.queue_free()
 	_focusable = null
 
