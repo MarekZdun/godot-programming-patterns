@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dixj22lhmev8t"]
 
-[ext_resource type="PackedScene" uid="uid://cbq0b6r7mmj50" path="res://ec/components/hitbox_component.tscn" id="1_tlbr7"]
+[ext_resource type="PackedScene" uid="uid://cbq0b6r7mmj50" path="res://ec/work/components/hitbox_component.tscn" id="1_tlbr7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a2mly"]
 size = Vector2(192, 192)

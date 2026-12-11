@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://y3lejas5qyqb"]
 
-[ext_resource type="Script" uid="uid://oikpknxwhu7j" path="res://ec/components/guide_player_controller_component.gd" id="1_q6tfg"]
+[ext_resource type="Script" uid="uid://oikpknxwhu7j" path="res://ec/work/components/guide_player_controller_component.gd" id="1_q6tfg"]
 
 [node name="GuidePlayerControllerComponent" type="Node" unique_id=592747163]
 script = ExtResource("1_q6tfg")

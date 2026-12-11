@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhlsy7sq2bq4g"]
 
-[ext_resource type="Script" uid="uid://ciqa6f8ymldm3" path="res://ec/components/focusable_component.gd" id="1_natb7"]
+[ext_resource type="Script" uid="uid://ciqa6f8ymldm3" path="res://ec/work/components/focusable_component.gd" id="1_natb7"]
 
 [node name="FocusableComponent" type="Node"]
 script = ExtResource("1_natb7")

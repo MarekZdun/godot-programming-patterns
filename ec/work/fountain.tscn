@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c6sfs6bae5cmw"]
 
-[ext_resource type="PackedScene" uid="uid://csugmkolhohwh" path="res://ec/components/interactable_area_2d_component.tscn" id="1_4uv4q"]
+[ext_resource type="PackedScene" uid="uid://csugmkolhohwh" path="res://ec/work/components/interactable_area_2d_component.tscn" id="1_4uv4q"]
 [ext_resource type="Script" uid="uid://nvyy72c00nrf" path="res://ec/work/fountain.gd" id="1_up3vc"]
-[ext_resource type="PackedScene" uid="uid://bhlsy7sq2bq4g" path="res://ec/components/focusable_component.tscn" id="3_h4x1i"]
+[ext_resource type="PackedScene" uid="uid://bhlsy7sq2bq4g" path="res://ec/work/components/focusable_component.tscn" id="3_h4x1i"]
 [ext_resource type="PackedScene" uid="uid://bc2e320g5a84h" path="res://ec/work/focusable_show_label_in_2d.tscn" id="4_ovnyc"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t38l6"]

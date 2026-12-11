@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://csugmkolhohwh"]
 
-[ext_resource type="Script" uid="uid://bfkis7jvnylpr" path="res://ec/components/interactable_area_2d_component.gd" id="1_p5ecy"]
+[ext_resource type="Script" uid="uid://bfkis7jvnylpr" path="res://ec/work/components/interactable_area_2d_component.gd" id="1_p5ecy"]
 
 [node name="Interactable2dComponent" type="Area2D"]
 monitoring = false
