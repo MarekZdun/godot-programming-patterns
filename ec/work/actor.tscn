@@ -32,7 +32,9 @@ texture = ExtResource("2_mrsyp")
 [node name="HealthComponent" parent="." unique_id=1728670410 instance=ExtResource("3_47grc")]
 max_health = 100.0
 
-[node name="HurtboxComponent" parent="." unique_id=1489759599 instance=ExtResource("4_b3hml")]
+[node name="HurtboxComponent" parent="." unique_id=1489759599 node_paths=PackedStringArray("health_component", "status_receiver_component") instance=ExtResource("4_b3hml")]
+health_component = NodePath("../HealthComponent")
+status_receiver_component = NodePath("../StatusReceiverComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=450263751]
 shape = SubResource("RectangleShape2D_irexl")
@@ -51,6 +53,7 @@ jump_action = ExtResource("9_m4ds5")
 
 [node name="Interactor2dComponent" parent="." unique_id=2126601329 node_paths=PackedStringArray("agent") instance=ExtResource("8_8g7ce")]
 agent = NodePath("..")
+interaction_action = &"interact"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor2dComponent" unique_id=931334434]
 shape = SubResource("CircleShape2D_dmmei")

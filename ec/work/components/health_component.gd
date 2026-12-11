@@ -1,8 +1,8 @@
 class_name HealthComponent
 extends Node2D
 
-signal health_changed(health_update)
-signal died(element)
+signal health_changed(health_update: HealthUpdate)
+signal died(element: StatusReceiverComponent.Element)
 
 @export var max_health: float:
 	set(value):

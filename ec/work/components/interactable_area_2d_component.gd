@@ -1,9 +1,9 @@
 class_name InteractableArea2dComponent
 extends Area2D
 
-signal interacted(interactor_component)
-signal registered_interaction(interactor_component)
-signal unregistered_interaction(interactor_component)
+signal interacted(interactor_component: InteractorArea2dComponent)
+signal registered_interaction(interactor_component: InteractorArea2dComponent)
+signal unregistered_interaction(interactor_component: InteractorArea2dComponent)
 
 @export var agent: Node2D
 @export var focusable_component: FocusableComponent

@@ -1,8 +1,8 @@
 class_name HurtboxComponent
 extends Area2D
 
-signal hit_by_hitbox(hit_context)
-signal hit_by_bullet(hit_context)
+signal hit_by_hitbox(hit_context: HitboxHitContext)
+signal hit_by_bullet(hit_context: BulletHitContext)
 
 @export var health_component: HealthComponent
 @export var status_receiver_component: StatusReceiverComponent

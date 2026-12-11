@@ -1,7 +1,7 @@
 class_name FocusableComponent
 extends Node
 
-signal focusable_was_created(focusable)
+signal focusable_was_created(focusable: Node)
 
 const FOCUSABLE_METHODS: Array[StringName] = [&"focus", &"unfocus", &"get_intended_parent"]
 const FOCUSABLE_SIGNALS: Array[StringName] = [&"unfocused"]
