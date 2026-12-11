@@ -28,7 +28,6 @@ position = Vector2(598, 218)
 
 [node name="Bullet" parent="." unique_id=850306264 instance=ExtResource("5_m1j5f")]
 position = Vector2(-40, 516)
-_speed = 1000.0
 metadata/_edit_group_ = true
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1182100626]
