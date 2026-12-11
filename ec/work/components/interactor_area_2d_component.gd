@@ -12,13 +12,20 @@ var _active_interactable_components: Array[InteractableArea2dComponent] = []
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
+	
 	if guide_interaction_action:
 		guide_interaction_action.just_triggered.connect(_try_interact)
+		set_process_unhandled_input(false)
+	elif not interaction_action.is_empty():
+		set_process_unhandled_input(true)
+	else:
+		set_process_unhandled_input(false)
 
 
-func _input(event: InputEvent) -> void:
-	if not interaction_action.is_empty() and event.is_action_pressed(interaction_action):
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(interaction_action):
 		_try_interact()
+		get_viewport().set_input_as_handled()
 
 
 func is_interactable_component_selected(interactable_component: InteractableArea2dComponent) -> bool:
