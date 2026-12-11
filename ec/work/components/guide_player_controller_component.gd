@@ -12,14 +12,20 @@ var _jump_requested: bool = false
 
 func _ready() -> void:
 	super()
-	assert(velocity_component != null, "GuidePlayerControllerComponent: velocity_component is not assigned.")
-	assert(move_action != null, "GuidePlayerControllerComponent: move_action is not assigned.")
-	assert(jump_action != null, "GuidePlayerControllerComponent: jump_action is not assigned.")
-	jump_action.just_triggered.connect(_on_jump_just_triggered)
+	if velocity_component == null:
+		push_error("GuidePlayerControllerComponent: velocity_component is not assigned.")
+		
+	if move_action == null:
+		push_error("GuidePlayerControllerComponent: move_action is not assigned.")
+		
+	if jump_action != null:
+		jump_action.just_triggered.connect(_on_jump_just_triggered)
+	else:
+		push_error("GuidePlayerControllerComponent: jump_action is not assigned.")
 
 
 func update_control() -> void:
-	if velocity_component == null:
+	if velocity_component == null or move_action == null:
 		return
 
 	var jump_requested := _jump_requested
@@ -29,7 +35,7 @@ func update_control() -> void:
 		velocity_component.accelerate_in_horizontal_direction(0.0)
 		return
 
-	if jump_requested:
+	if jump_requested and jump_action != null:
 		velocity_component.jump_request()
 
 	velocity_component.accelerate_in_horizontal_direction(move_action.value_axis_1d)

@@ -11,10 +11,16 @@ extends ControllerComponent
 
 func _ready() -> void:
 	super()
-	assert(velocity_component != null, "PlayerControllerComponent: velocity_component is not assigned.")
-	assert(InputMap.has_action(move_left_action), "Missing action in Input Map: %s" % move_left_action)
-	assert(InputMap.has_action(move_right_action), "Missing action in Input Map: %s" % move_right_action)
-	assert(InputMap.has_action(jump_action), "Missing action in Input Map: %s" % jump_action)
+	if velocity_component == null:
+		push_error("PlayerControllerComponent: velocity_component is not assigned.")
+		return
+		
+	if not InputMap.has_action(move_left_action):
+		push_error("Missing action in Input Map: %s" % move_left_action)
+	if not InputMap.has_action(move_right_action):
+		push_error("Missing action in Input Map: %s" % move_right_action)
+	if not InputMap.has_action(jump_action):
+		push_error("Missing action in Input Map: %s" % jump_action)
 
 
 func update_control() -> void:
