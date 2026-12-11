@@ -3,7 +3,7 @@ extends Area2D
 
 @export var attack_element: StatusReceiverComponent.Element = StatusReceiverComponent.Element.NEUTRAL
 @export var attack_damage: float = 10.0
-@export var knockback_force: float = 100
+@export var knockback_force: float = 100.0
 @export var stun_time: float = 1.5
 	
 	
