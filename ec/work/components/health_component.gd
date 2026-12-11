@@ -43,6 +43,7 @@ func damage(attack_update: AttackUpdate) -> void:
 	
 	
 func reset_health() -> void:
+	_has_died = false
 	current_health = max_health
 
 
